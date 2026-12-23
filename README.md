@@ -1,5 +1,3 @@
-# minivim
-Programming 1 Final Project
 # Mini-Vim
 
 A lightweight, modal terminal text editor written in C (`-std=c11`), built as the final course project for **CS221: Computer Programming 1** at the **Faculty of Engineering, Alexandria University** (Computer and Systems Engineering Department).

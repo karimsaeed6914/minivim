@@ -1,0 +1,4 @@
+minivim
+*.o
+.idea/
+test.txt

@@ -72,6 +72,10 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
+    static char out[1 << 16];
+    setvbuf(stdout, out, _IOFBF, sizeof out);
+    clear_screen();
+
     int quit = 0;
     while (!quit) {
         editor_draw(&ed);

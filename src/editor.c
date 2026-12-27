@@ -39,9 +39,11 @@ void editor_draw(Editor *ed)
     char status[SCREEN_COLS];
 
     scroll_to_cursor(ed);
-    clear_screen();
+    vim_init();
+    fputs("\033[?25l\033[H", stdout);      /* hide cursor, go home */
     for (size_t i = 0; i < TEXT_ROWS; i++) {
         size_t line = ed->top + i;
+        fputs("\033[K", stdout);            /* erase the old row */
         if (line >= ed->buffer.count)
             puts("~");
         else if (strlen(ed->buffer.lines[line]) > ed->left)
@@ -51,7 +53,9 @@ void editor_draw(Editor *ed)
     }
     snprintf(status, sizeof status, "%s | %.30s | %zu,%zu | %s",
              ed->insert_mode ? "INSERT" : "NORMAL", ed->filename, ed->row + 1, ed->col + 1, ed->message);
+    fputs("\033[K", stdout);
     fputs(status, stdout);
+    fputs("\033[?25h", stdout);             /* show cursor */
     move_cursor((int)(ed->row - ed->top) + 1, (int)(ed->col - ed->left) + 1);
 }
 

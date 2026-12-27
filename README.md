@@ -3,35 +3,86 @@
 A lightweight, modal terminal text editor written in C (`-std=c11`), built as the final course project for **CS221: Computer Programming 1** at the **Faculty of Engineering, Alexandria University** (Computer and Systems Engineering Department).
 
 ## Team & Supervision
+
 * **Authors:** Karim Saeed, Saleh Mohamed
 * **Instructor:** Prof. Dr. Marwan Torki
 * **Teaching Assistant:** Eng. Karim Alaa
 
----
-
 ## Overview
-**Mini-Vim** replicates core Vim behavior inside the terminal without external TUI libraries (such as `ncurses`), using only the C standard library and the provided `vim_io.h` terminal helper. It supports dynamic file loading and saving for arbitrarily large files, Normal and Insert modes, multi-step Undo/Redo, and both vertical and horizontal viewport scrolling.
+
+Mini-Vim recreates core Vim behavior in the terminal without external libraries such as `ncurses`. It uses only the C standard library and the provided `vim_io.h` terminal helper.
+
+## Build and Run
+
+```bash
+make                  # build
+./minivim <filename>  # open a file (created on save if it does not exist)
+make test             # run the automated tests
+make clean            # remove build files
+```
+
+The terminal must be at least **80 columns by 24 rows**.
+
+## Keys
+
+### Normal mode
+
+| Keys | Action |
+|---|---|
+| `h` `j` `k` `l` | Move left, down, up, right |
+| `0` / `$` | Start / end of line |
+| `w` / `b` | Next / previous word |
+| `gg` / `G` | First / last line |
+| `i` / `a` | Insert before / after the cursor |
+| `I` / `A` | Insert at the first non-blank / end of line |
+| `o` / `O` | Open a new line below / above |
+| `x` | Delete the character under the cursor |
+| `dd` | Delete the line |
+| `yy` | Copy the line |
+| `p` | Paste what was last copied or deleted |
+| `.` | Repeat the last change |
+| `u` / `Ctrl-R` | Undo / redo |
+| `/text` | Search forward (plain text, wraps around) |
+| `n` | Next match |
+
+### Insert mode
+
+Type printable characters. `Enter` splits the line, `Backspace` deletes or joins lines, and `Esc` returns to Normal mode.
+
+### Commands
+
+| Command | Action |
+|---|---|
+| `:w` | Save |
+| `:q` | Quit (refused if there are unsaved changes) |
+| `:wq` | Save and quit |
+| `:q!` | Quit without saving |
 
 ## Features
-* **Dynamic Text Buffer:** Handles files with any number of lines and lines exceeding 200 characters without data truncation.
-* **Modal Editing:** Seamless switching between **Normal Mode** and **Insert Mode**, matching Vim's cursor boundary rules.
-* **Undo & Redo History:** Supports at least 100 steps of `u` (Undo) and `Ctrl-R` (Redo), grouping entire Insert mode sessions as single undoable actions and restoring cursor position and modified state.
-* **Terminal Display & Scrolling:** Renders file contents, `~` markers past the end of the file, vertical and horizontal scrolling for large files, and a live status bar displaying the active mode, filename, cursor position `(row, col)`, and status/error messages.
-* **Command-Line Operations:** Supports `:w`, `:q`, `:wq`, and `:q!`, protecting against accidental exit when unsaved changes exist.
 
----
+* **Dynamic text buffer:** no fixed limit on the number of lines or their length.
+* **Undo and redo:** 100 levels. A whole Insert session is one step.
+* **Scrolling:** vertical and horizontal.
+* **Status bar:** mode, filename, cursor position and messages.
+
+## Limitations
+
+* Only printable ASCII is supported. Files containing tabs, CR or non-ASCII characters are rejected.
+* Arrow keys and number prefixes (such as `3dd`) are not supported.
+* Search does not support regular expressions.
 
 ## Project Structure
+
 ```text
 .
-├── Makefile          # Build and test automation (-Wall -Wextra -std=c11)
-├── README.md         # Project documentation
-├── main.c            # Entry point, CLI argument validation, main loop, and ':' command prompt
-├── editor.h          # Editor state struct, screen dimension constants, and mode/rendering declarations
-├── editor.c          # Screen rendering, scrolling, cursor boundaries, and Normal/Insert mode handlers
-├── buffer.h          # Dynamic 2D text buffer struct and editing operation declarations
-├── buffer.c          # Dynamic file loading/saving, line splitting/joining, and character/line edits
-├── history.h         # Undo/redo snapshot stack structs and history management declarations
-├── history.c         # 100-level Undo/Redo implementation, Insert session grouping, and cursor restoration
-├── vim_io.h          # Provided raw terminal I/O helper (unmodified)
-└── tests/            # Automated test runner (run.sh) and test cases (.start, .keys, .expected)
+├── Makefile
+├── README.md
+├── vim_io.h          # Provided terminal helper (unmodified)
+├── src/
+│   ├── main.c        # Main loop, ':' commands, '/' prompt
+│   ├── editor.c/.h   # Modes, cursor, editing, screen drawing
+│   ├── buffer.c/.h   # Text storage, loading and saving
+│   ├── history.c/.h  # Undo and redo
+│   └── bonus.c/.h    # Extra motions, copy/paste, search, repeat
+└── tests/            # Keystroke scripts, input and expected files
+```

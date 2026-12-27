@@ -1,33 +1,41 @@
 #include "editor.h"
+#include "bonus.h"
 #include "vim_io.h"
 
 /* Reads the text after ':'. Returns 1 if the editor should quit. */
-static int run_command(Editor *ed)
+static int read_prompt(char prefix, char *text, size_t size)
 {
-    char command[32] = "";
     size_t len = 0;
+    text[0] = '\0';
 
     for (;;) {
         move_cursor(SCREEN_ROWS, 1);
-        printf("\033[K:%s", command);
+        printf("\033[K%c%s", prefix, text);
         fflush(stdout);
 
         int key = read_key();
-        if (key == VIM_KEY_EOF)
-            return 1;
-        if (key == VIM_KEY_ESC)
+        if (key == VIM_KEY_EOF || key == VIM_KEY_ESC)
             return 0;
         if (key == VIM_KEY_ENTER)
-            break;
+            return 1;
         if (key == VIM_KEY_BACKSPACE) {
             if (len == 0)
                 return 0;
-            command[--len] = '\0';
-        } else if (key >= 32 && key <= 126 && len + 1 < sizeof command) {
-            command[len++] = (char)key;
-            command[len] = '\0';
+            text[--len] = '\0';
+        } else if (key >= 32 && key <= 126 && len + 1 < size) {
+            text[len++] = (char)key;
+            text[len] = '\0';
         }
     }
+}
+
+/* Runs a ':' command. Returns 1 if the editor should quit. */
+static int run_command(Editor *ed)
+{
+    char command[32];
+
+    if (!read_prompt(':', command, sizeof command))
+        return 0;
     if (strcmp(command, "q!") == 0)
         return 1;
     if (strcmp(command, "q") == 0) {
@@ -71,15 +79,18 @@ int main(int argc, char *argv[])
         ed.message = "";
         if (key == VIM_KEY_EOF)
             quit = 1;
-        else if (ed.insert_mode)
-            editor_insert_key(&ed, key);
-        else if (key == ':' && !ed.pending_d)
+        else if (key == ':' && !ed.insert_mode && !ed.pending)
             quit = run_command(&ed);
-        else
-            editor_normal_key(&ed, key);
+        else if (key == '/' && !ed.insert_mode && !ed.pending) {
+            char pattern[sizeof ed.search];
+            if (read_prompt('/', pattern, sizeof pattern))
+                bonus_search(&ed, pattern);
+        } else
+            bonus_dispatch(&ed, key);
     }
 
     clear_screen();
+    bonus_free(&ed);
     history_free(&ed.history);
     buffer_free(&ed.buffer);
     return EXIT_SUCCESS;

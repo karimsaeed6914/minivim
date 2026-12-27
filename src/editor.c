@@ -1,8 +1,9 @@
 #include "editor.h"
+#include "bonus.h"
 #include "vim_io.h"
 
 /* In Normal mode the cursor cannot go past the last character. */
-static size_t last_col(const Editor *ed)
+size_t last_col(const Editor *ed)
 {
     size_t len = strlen(ed->buffer.lines[ed->row]);
     return len ? len - 1 : 0;
@@ -56,8 +57,7 @@ void editor_draw(Editor *ed)
 
 static const char *NO_MEMORY = "Out of memory: change refused";
 
-/* Records that "row" was edited and the lines after it were not. */
-static void touch(Editor *ed, size_t row)
+void touch(Editor *ed, size_t row)
 {
     history_touch(&ed->history, row, ed->buffer.count - row - 1);
 }
@@ -70,6 +70,7 @@ static void delete_under_cursor(Editor *ed)
         ed->message = NO_MEMORY;
         return;
     }
+    bonus_set_register(ed, ed->buffer.lines[ed->row] + ed->col, 1, 0);
     buffer_delete_char(&ed->buffer, ed->row, ed->col);
     touch(ed, ed->row);
     if (ed->col > last_col(ed))
@@ -86,6 +87,8 @@ static void delete_current_line(Editor *ed)
         ed->message = NO_MEMORY;
         return;
     }
+    const char *line = ed->buffer.lines[ed->row];
+    bonus_set_register(ed, line, strlen(line), 1);
     buffer_delete_line(&ed->buffer, ed->row);
     history_touch(&ed->history, ed->row,
                   ed->buffer.count > ed->row ? ed->buffer.count - ed->row : 0);
@@ -107,6 +110,10 @@ static void start_insert(Editor *ed, int key)
     }
     if (key == 'a' && ed->buffer.lines[ed->row][0] != '\0')
         ed->col++;
+    if (key == 'A')
+        ed->col = strlen(ed->buffer.lines[ed->row]);
+    if (key == 'I')
+        ed->col = strspn(ed->buffer.lines[ed->row], " ");
     if (key == 'o' || key == 'O') {
         size_t row = ed->row + (key == 'o');
         if (buffer_insert_line(&ed->buffer, row, "") != 0) {
@@ -187,19 +194,22 @@ static void undo_or_redo(Editor *ed, int redo)
 
 void editor_normal_key(Editor *ed, int key)
 {
-    int pending_d = ed->pending_d;
-    ed->pending_d = 0;
-    if (pending_d) {                 /* 'd' followed by anything else: cancel */
-        if (key == 'd')
+    int pending = ed->pending;
+    ed->pending = 0;
+    if (pending) {              /* second key of dd, yy or gg */
+        if (key == pending && key == 'd')
             delete_current_line(ed);
+        else if (key == pending)
+            bonus_key(ed, key);
         return;
     }
     switch (key) {
-    case 'd': ed->pending_d = 1; break;
+    case 'd': case 'y': case 'g': ed->pending = key; break;
     case 'x': delete_under_cursor(ed); break;
-    case 'i': case 'a': case 'o': case 'O': start_insert(ed, key); break;
+    case 'i': case 'a': case 'o': case 'O': case 'A': case 'I': start_insert(ed, key); break;
     case 'u': undo_or_redo(ed, 0); break;
     case VIM_KEY_CTRL_R: undo_or_redo(ed, 1); break;
-    default: editor_move(ed, key); break;
+    case 'h': case 'j': case 'k': case 'l': editor_move(ed, key); break;
+    default: bonus_key(ed, key); break;
     }
 }

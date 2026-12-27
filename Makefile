@@ -1,13 +1,13 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c11 -g
-OBJ = main.o editor.o buffer.o history.o
+CFLAGS = -Wall -Wextra -std=c11 -g -I.
+OBJ = src/main.o src/editor.o src/buffer.o src/history.o
 
 all: minivim
 
 minivim: $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $@
 
-%.o: %.c buffer.h editor.h history.h vim_io.h
+src/%.o: src/%.c src/buffer.h src/editor.h src/history.h vim_io.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 test: minivim

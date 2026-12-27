@@ -9,7 +9,6 @@ static const char *current_line(const Editor *ed)
     return ed->buffer.lines[ed->row];
 }
 
-/* Moves to a column and makes j / k remember it. */
 static void set_col(Editor *ed, size_t col)
 {
     ed->col = col < last_col(ed) ? col : last_col(ed);
@@ -22,7 +21,6 @@ static void goto_line(Editor *ed, size_t row)
     set_col(ed, strspn(current_line(ed), " "));
 }
 
-/* 0: space, 1: letters, digits and _, 2: punctuation */
 static int char_class(char c)
 {
     if (c == ' ' || c == '\0')
@@ -47,7 +45,7 @@ static void word_forward(Editor *ed)
             break;
         line = ed->buffer.lines[++row];
         col = 0;
-        if (line[0] == '\0')          /* an empty line counts as a word */
+        if (line[0] == '\0')
             break;
     }
     ed->row = row;
@@ -59,7 +57,7 @@ static void word_backward(Editor *ed)
     size_t row = ed->row, col = ed->col;
     const char *line = current_line(ed);
 
-    for (;;) {                        /* go back to a non-space character */
+    for (;;) {
         if (col == 0) {
             if (row == 0)
                 break;
@@ -122,7 +120,6 @@ static void paste(Editor *ed)
     history_commit(&ed->history);
 }
 
-/* Looks after the cursor, wrapping around the end of the file. */
 static void find_next(Editor *ed)
 {
     if (ed->search[0] == '\0') {
@@ -158,18 +155,18 @@ void bonus_key(Editor *ed, int key)
     case '0': set_col(ed, 0); break;
     case '$':
         set_col(ed, last_col(ed));
-        ed->wanted_col = SIZE_MAX;    /* j and k stay at the line ends */
+        ed->wanted_col = SIZE_MAX;
         break;
-    case 'g': goto_line(ed, 0); break;          /* gg */
+    case 'g': goto_line(ed, 0); break;
     case 'G': goto_line(ed, ed->buffer.count - 1); break;
     case 'w': word_forward(ed); break;
     case 'b': word_backward(ed); break;
-    case 'y':                                   /* yy */
+    case 'y':
         bonus_set_register(ed, current_line(ed), strlen(current_line(ed)), 1);
         break;
     case 'p': paste(ed); break;
     case 'n': find_next(ed); break;
-    default: break;                             /* unknown keys: ignore */
+    default: break;
     }
 }
 
@@ -181,7 +178,6 @@ static void run_key(Editor *ed, int key)
         editor_normal_key(ed, key);
 }
 
-/* Types the keys of the last change again. */
 static void repeat_change(Editor *ed)
 {
     for (size_t i = 0; i < ed->last_len; i++)
@@ -190,7 +186,7 @@ static void repeat_change(Editor *ed)
 
 void bonus_dispatch(Editor *ed, int key)
 {
-    if (!ed->insert_mode && !ed->pending) {     /* a new command starts */
+    if (!ed->insert_mode && !ed->pending) {
         if (key == '.') {
             repeat_change(ed);
             return;
@@ -211,7 +207,6 @@ void bonus_dispatch(Editor *ed, int key)
 
     run_key(ed, key);
 
-    /* A finished command that changed the text becomes the one '.' repeats. */
     if (!ed->insert_mode && !ed->pending && key != 'u' &&
         key != VIM_KEY_CTRL_R && ed->history.current_id != ed->before_id) {
         int *copy = malloc(ed->typing_len * sizeof *copy);

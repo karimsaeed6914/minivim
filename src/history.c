@@ -9,7 +9,6 @@ static void stack_clear(Stack *s)
     s->count = 0;
 }
 
-/* When the stack is full the oldest snapshot is dropped. */
 static void stack_push(Stack *s, Snapshot item)
 {
     if (s->count == UNDO_LEVELS) {
@@ -58,9 +57,6 @@ void history_commit(History *h)
     h->current_id = ++h->last_id;
 }
 
-/* Where Vim puts the cursor after undo/redo: on the first line that changed.
- * If that is where the cursor was before the change (or just below it), the
- * old position is used, otherwise the first non-blank of the line. */
 static void place_cursor(const Buffer *old, const Buffer *new,
                          const Snapshot *item, size_t *row, size_t *col)
 {
@@ -78,7 +74,6 @@ static void place_cursor(const Buffer *old, const Buffer *new,
     *col = first == item->row ? item->col : strspn(new->lines[first], " ");
 }
 
-/* Swaps the current text with the top snapshot of "from". */
 static int step(History *h, Stack *from, Stack *to, Buffer *buf,
                 size_t *row, size_t *col)
 {

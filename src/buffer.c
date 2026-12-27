@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Appends a copy of the first len characters of text as a new line. */
 static int buffer_append(Buffer *buf, const char *text, size_t len)
 {
     if (buf->count == buf->capacity) {
@@ -90,7 +89,6 @@ int buffer_load(Buffer *buf, const char *path, const char **error)
             return -1;
         }
     }
-    /* The editor always has at least one (possibly empty) line. */
     if (buf->count == 0) {
         if (buffer_append(buf, "", 0) != 0) {
             *error = "out of memory";
@@ -154,7 +152,7 @@ int buffer_insert_line(Buffer *buf, size_t row, const char *text)
 
 void buffer_delete_line(Buffer *buf, size_t row)
 {
-    if (buf->count == 1) {          /* keep one empty line */
+    if (buf->count == 1) {
         buf->lines[0][0] = '\0';
         buf->empty = 1;
         return;

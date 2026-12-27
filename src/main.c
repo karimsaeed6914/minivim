@@ -2,7 +2,6 @@
 #include "bonus.h"
 #include "vim_io.h"
 
-/* Reads the text after ':'. Returns 1 if the editor should quit. */
 static int read_prompt(char prefix, char *text, size_t size)
 {
     size_t len = 0;
@@ -29,7 +28,6 @@ static int read_prompt(char prefix, char *text, size_t size)
     }
 }
 
-/* Runs a ':' command. Returns 1 if the editor should quit. */
 static int run_command(Editor *ed)
 {
     char command[32];

@@ -2,7 +2,6 @@
 #include "bonus.h"
 #include "vim_io.h"
 
-/* In Normal mode the cursor cannot go past the last character. */
 size_t last_col(const Editor *ed)
 {
     size_t len = strlen(ed->buffer.lines[ed->row]);
@@ -40,10 +39,10 @@ void editor_draw(Editor *ed)
 
     scroll_to_cursor(ed);
     vim_init();
-    fputs("\033[?25l\033[H", stdout);      /* hide cursor, go home */
+    fputs("\033[?25l\033[H", stdout);
     for (size_t i = 0; i < TEXT_ROWS; i++) {
         size_t line = ed->top + i;
-        fputs("\033[K", stdout);            /* erase the old row */
+        fputs("\033[K", stdout);
         if (line >= ed->buffer.count)
             puts("~");
         else if (strlen(ed->buffer.lines[line]) > ed->left)
@@ -200,7 +199,7 @@ void editor_normal_key(Editor *ed, int key)
 {
     int pending = ed->pending;
     ed->pending = 0;
-    if (pending) {              /* second key of dd, yy or gg */
+    if (pending) {
         if (key == pending && key == 'd')
             delete_current_line(ed);
         else if (key == pending)

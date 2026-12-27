@@ -1,13 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="AirSandboxBuildReloadHold"><![CDATA[{}]]></component>
+  <component name="AirSandboxBuildReloadHold">{}</component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="17d0a99f-5899-451c-9ad6-03853f03debf" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/../Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bonus.c" beforeDir="false" afterPath="$PROJECT_DIR$/bonus.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bonus.h" beforeDir="false" afterPath="$PROJECT_DIR$/bonus.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/buffer.c" beforeDir="false" afterPath="$PROJECT_DIR$/buffer.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/buffer.h" beforeDir="false" afterPath="$PROJECT_DIR$/buffer.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/editor.c" beforeDir="false" afterPath="$PROJECT_DIR$/editor.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/editor.h" beforeDir="false" afterPath="$PROJECT_DIR$/editor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/history.c" beforeDir="false" afterPath="$PROJECT_DIR$/history.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/history.h" beforeDir="false" afterPath="$PROJECT_DIR$/history.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/main.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -27,11 +38,14 @@
     <option name="minorVersion" value="3.2.1" />
     <option name="productBranch" value="Classic" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 5,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3O3OqJTHYn9dqnEiPIl5rIuOop0" />
+  <component name="ProjectStatusUIService"><![CDATA[{
+  "uiKindId": "Widget"
+}]]></component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -53,7 +67,7 @@
     "last_opened_file_path": "/run/media/karim/OS/D/C_language/ub-1",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
     "rider.solution.caches.last.open.build": "CL-263.9005.122",
-    "rider.solution.caches.last.open.time": "1798368973775"
+    "rider.solution.caches.last.open.time": "1798375312977"
   }
 }]]></component>
   <component name="RunManager">
@@ -101,17 +115,17 @@
       <method v="2" />
     </configuration>
   </component>
-  <component name="SelectedDebugProfileService"><![CDATA[{
-  "profileIdByStamp": [
+  <component name="SelectedDebugProfileService">{
+  &quot;profileIdByStamp&quot;: [
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "C/C++ File.main.c"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;C/C++ File.main.c&quot;
       },
-      "second": "7d7207b5-c701-45ef-a91e-ea1ab0949754"
+      &quot;second&quot;: &quot;7d7207b5-c701-45ef-a91e-ea1ab0949754&quot;
     }
   ],
-  "modificationCount": 2
-}]]></component>
+  &quot;modificationCount&quot;: 2
+}</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="17d0a99f-5899-451c-9ad6-03853f03debf" name="Changes" comment="" />

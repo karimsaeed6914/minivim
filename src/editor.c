@@ -54,7 +54,7 @@ void editor_draw(Editor *ed)
              ed->insert_mode ? "INSERT" : "NORMAL", ed->filename, ed->row + 1, ed->col + 1, ed->message);
     fputs("\033[K", stdout);
     fputs(status, stdout);
-    fputs("\033[?25h", stdout);             /* show cursor */
+    fputs("\033[?25h", stdout);
     move_cursor((int)(ed->row - ed->top) + 1, (int)(ed->col - ed->left) + 1);
 }
 
@@ -97,7 +97,6 @@ static void delete_current_line(Editor *ed)
                   ed->buffer.count > ed->row ? ed->buffer.count - ed->row : 0);
     if (ed->row >= ed->buffer.count)
         ed->row = ed->buffer.count - 1;
-    /* Like Vim: go to the first non-blank character. */
     ed->col = strspn(ed->buffer.lines[ed->row], " ");
     if (ed->col > last_col(ed))
         ed->col = last_col(ed);

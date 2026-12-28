@@ -141,7 +141,6 @@ int buffer_insert_line(Buffer *buf, size_t row, const char *text)
 {
     if (buffer_append(buf, text, strlen(text)) != 0)
         return -1;
-    /* Move the new line from the end to its place. */
     char *line = buf->lines[buf->count - 1];
     memmove(&buf->lines[row + 1], &buf->lines[row],
             (buf->count - 1 - row) * sizeof *buf->lines);
